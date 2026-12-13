@@ -1,1 +1,16 @@
-# araba-galerisi
+# Araba Galerisi — Hafta 10: Kayıt Formu ve Şifre Gücü
+
+## Yapılan Geliştirmeler (`kayit.php`)
+- **Kullanıcı Adı Temizleme (`kadi_temizle`):** Girilen kullanıcı adındaki boşlukları temizler, küçük harfe dönüştürür ve geçersiz özel karakterleri ayıklar.
+- **Şifre Gücü Ölçer (`sifre_puani($s)`):** Uzunluk ($\ge 8$), büyük harf, küçük harf, rakam ve özel karakter kriterlerinin her biri için 1 puan vererek 0–5 arası puan hesaplar ve formun altında **Zayıf / Orta / Güçlü** durumunu gösterir.
+- **Maskeli E-postayla Karşılama (`eposta_maskele`):** Başarılı kayıt sonrası kullanıcıyı maskelenmiş e-posta adresiyle (`er*******@gmail.com`) karşılar.
+
+## 4 Farklı Deneme Ekran Görüntüleri
+
+| 1. Zayıf Şifre ve Hatalı Giriş | 2. Orta Şifre Denemesi |
+| :---: | :---: |
+| ![Zayıf Şifre Denemesi](deneme1_zayif.png) | ![Orta Şifre Denemesi](deneme2_orta.png) |
+
+| 3. Güçlü Şifre ve Maskeli Karşılama | 4. Mükerrer Kullanıcı Adı Kontrolü |
+| :---: | :---: |
+| ![Güçlü Şifre ve Karşılama](deneme3_guclu_karsilama.png) | ![Aynı Kullanıcı Adı Kontrolü](deneme4_ayni_kadi.png) |
