@@ -11,6 +11,6 @@
 | :---: | :---: |
 | ![Zayıf Şifre Denemesi](deneme1_zayif.png) | ![Orta Şifre Denemesi](deneme2_orta.png) |
 
-| 3. Güçlü Şifre ve Maskeli Karşılama | 4. Mükerrer Kullanıcı Adı Kontrolü |
+| 3. Güçlü Şifre ve Maskeli Karşılama | 4. Tekrarlanan Kullanıcı Adı Kontrolü |
 | :---: | :---: |
 | ![Güçlü Şifre ve Karşılama](deneme3_guclu_karsilama.png) | ![Aynı Kullanıcı Adı Kontrolü](deneme4_ayni_kadi.png) |
