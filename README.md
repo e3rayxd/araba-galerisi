@@ -14,3 +14,10 @@
 | 3. Güçlü Şifre ve Maskeli Karşılama | 4. Tekrarlanan Kullanıcı Adı Kontrolü |
 | :---: | :---: |
 | ![Güçlü Şifre ve Karşılama](deneme3_guclu_karsilama.png) | ![Aynı Kullanıcı Adı Kontrolü](deneme4_ayni_kadi.png) |
+---
+
+## Hafta 11 — Arama ve Sıralama
+
+- **Vitrin Arama ve Sıralama (`index.php`):** Marka/model arama kutusu ile 3 farklı sıralama seçeneği (Fiyat Artan, Fiyat Azalan, Model Yılı Yeni) eklendi.
+- **Kabarcık Sıralama (`kabarcik_sirala`):** Araba dizilerini fiyata göre sıralayan Bubble Sort fonksiyonu `fonksiyonlar.php` içinde yazıldı ve PHP'nin yerleşik `usort()` fonksiyonu ile karşılaştırılarak sonuçların birebir eşleştiği doğrulandı.
+- **Kayıt Kontrolü:** `kayit.php` üzerinde mükerrer kullanıcı adı denetimi aktif olarak çalışmaktadır.
