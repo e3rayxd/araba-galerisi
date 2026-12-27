@@ -30,3 +30,10 @@
 
 ### Birim Test Sonuçları (`testler.php`)
 ![Birim Test Sonuçları](testler.png)
+
+## Hafta 13 - Kalıcı Galeri ve Satış Kaydı
+- Vitrin `arabalar.json` dosyasından okur, `araba_ekle.php` dosyaya yazar.
+- Üyeler `uyeler.json` dosyasında `password_hash` özetiyle saklanır.
+- Satışlar `satislar.txt` dosyasına `tarih;marka;model;fiyat` formatında kaydedilir ve toplam tutar vitrinin altında gösterilir.
+
+![arabalar.json ekran görüntüsü](json_ekran.png)
