@@ -2,7 +2,6 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-// Vitrin: arabalar.json'dan okur, satislar.txt'ye satış yazar ve toplam satışı gösterir
 require_once 'fonksiyonlar.php';
 $baslik = 'Galerideki arabalar';
 
@@ -12,14 +11,11 @@ $satis_dosya = 'satislar.txt';
 $ara    = trim($_GET['ara'] ?? '');
 $sirala = $_GET['sirala'] ?? 'varsayilan';
 
-// Tüm arabaları arabalar.json dosyasından oku
 $tum_arabalar = file_exists($json_dosya) ? json_decode(file_get_contents($json_dosya), true) : [];
 if (!is_array($tum_arabalar)) {
     $tum_arabalar = [];
 }
 
-// Satış işlemi ("Sat" butonuna basıldığında satislar.txt'ye tarih;marka;model;fiyat yazar)
-// Satış işlemi ("Sat" butonuna basıldığında satislar.txt'ye yazar ve arabalar.json'dan siler)
 $satis_mesaj = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['sat_id'])) {
     $sat_id = (int)$_POST['sat_id'];
@@ -29,7 +25,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['sat_id'])) {
             $satir = date('Y-m-d') . ';' . $a['marka'] . ';' . $a['model'] . ';' . $a['fiyat'] . PHP_EOL;
             file_put_contents($satis_dosya, $satir, FILE_APPEND | LOCK_EX);
 
-            // 2) arabalar.json dosyasından sil ve kaydet
             unset($tum_arabalar[$index]);
             $tum_arabalar = array_values($tum_arabalar);
             file_put_contents($json_dosya, json_encode($tum_arabalar, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
@@ -40,7 +35,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['sat_id'])) {
     }
 }
 
-// 1) Arama filtresi
 if ($ara !== '') {
     $arabalar = array_values(array_filter($tum_arabalar, function ($a) use ($ara) {
         return mb_stripos($a['marka'] . ' ' . $a['model'], $ara, 0, 'UTF-8') !== false;
@@ -49,7 +43,6 @@ if ($ara !== '') {
     $arabalar = $tum_arabalar;
 }
 
-// 2) Üç sıralama seçeneği
 if ($sirala === 'fiyat_artan') {
     $arabalar = kabarcik_sirala($arabalar);
 } elseif ($sirala === 'fiyat_azalan') {
@@ -58,13 +51,11 @@ if ($sirala === 'fiyat_artan') {
     usort($arabalar, fn($a, $b) => (int)$b['yil'] <=> (int)$a['yil']);
 }
 
-// 3) kabarcik_sirala ile usort sonucunu karşılaştır
 $kabarcik_sonuc = kabarcik_sirala($arabalar);
 $usort_sonuc    = $arabalar;
 usort($usort_sonuc, fn($a, $b) => (float)$a['fiyat'] <=> (float)$b['fiyat']);
 $siralama_esit_mi = (array_column($kabarcik_sonuc, 'fiyat') === array_column($usort_sonuc, 'fiyat'));
 
-// 4) satislar.txt dosyasından toplam satış tutarını hesapla
 $toplam_satis = 0;
 $satis_sayisi = 0;
 if (file_exists($satis_dosya)) {

@@ -13,7 +13,6 @@ if (!is_array($arabalar)) {
 
 $mesaj = '';
 
-// Sat veya Sil işlemi
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['sat_id'])) {
         $sat_id = (int)$_POST['sat_id'];

@@ -7,7 +7,6 @@ $dosya = 'arabalar.json';
 $mesaj = '';
 $hata  = '';
 
-// Mevcut arabaları oku
 $arabalar = file_exists($dosya) ? json_decode(file_get_contents($dosya), true) : [];
 if (!is_array($arabalar)) {
     $arabalar = [];
@@ -25,7 +24,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($marka === '' || $model === '' || $yil <= 1900 || $fiyat <= 0) {
         $hata = 'Lütfen marka, model, geçerli yıl ve fiyat alanlarını doldurun.';
     } else {
-        // Yeni ID belirle
         $yeni_id = 1;
         if (!empty($arabalar)) {
             $id_listesi = array_column($arabalar, 'id');

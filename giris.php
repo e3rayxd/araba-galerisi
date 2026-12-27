@@ -25,7 +25,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // Şifreyi uyeler.json'daki özetle (hash) password_verify kullanarak karşılaştır
     if (is_array($k) && password_verify($sifre, $k['sifre'])) {
         session_regenerate_id(true);
         $_SESSION['kullanici_id'] = $k['id'];

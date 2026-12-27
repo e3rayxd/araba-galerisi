@@ -36,13 +36,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($puan < 5) {
         $mesaj = "Şifreniz yeterince güçlü değil (Puan: $puan/5 - $durum_metin). En az 8 karakter, büyük harf, küçük harf, rakam ve özel karakter kullanın.";
     } else {
-        // Mevcut üyeleri uyeler.json dosyasından oku
         $uyeler = file_exists($uyeler_dosya) ? json_decode(file_get_contents($uyeler_dosya), true) : [];
         if (!is_array($uyeler)) {
             $uyeler = [];
         }
 
-        // Aynı kullanıcı adı var mı kontrol et
         $var_mi = false;
         foreach ($uyeler as $u) {
             if (($u['kadi'] ?? '') === $kadi) {

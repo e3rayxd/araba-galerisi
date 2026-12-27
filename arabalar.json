@@ -1,24 +1,35 @@
 [
     {
         "id": 1,
-        "marka": "Renault",
-        "model": "Megane",
-        "yil": 2022,
-        "km": 40500,
+        "marka": "Ford",
+        "model": "Focus",
+        "yil": 2020,
+        "km": 60000,
         "yakit": "Dizel",
-        "fiyat": 1550000,
+        "fiyat": 1430000,
         "resim": "",
-        "eklenme": "2026-12-27 15:11:37"
+        "eklenme": "2026-12-27 15:49:19"
     },
     {
         "id": 2,
-        "marka": "Renault",
-        "model": "Clio",
-        "yil": 2026,
-        "km": 6001,
-        "yakit": "Benzin",
-        "fiyat": 1699999,
+        "marka": "Porsche",
+        "model": "Panamera",
+        "yil": 2022,
+        "km": 32500,
+        "yakit": "Elektrik",
+        "fiyat": 13500000,
         "resim": "",
-        "eklenme": "2026-12-27 15:11:59"
+        "eklenme": "2026-12-27 15:49:44"
+    },
+    {
+        "id": 3,
+        "marka": "Renault",
+        "model": "Megane",
+        "yil": 2023,
+        "km": 50000,
+        "yakit": "Dizel",
+        "fiyat": 1730000,
+        "resim": "",
+        "eklenme": "2026-12-27 15:49:55"
     }
 ]
