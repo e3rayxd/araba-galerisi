@@ -1,0 +1,24 @@
+[
+    {
+        "id": 1,
+        "marka": "Renault",
+        "model": "Megane",
+        "yil": 2022,
+        "km": 40500,
+        "yakit": "Dizel",
+        "fiyat": 1550000,
+        "resim": "",
+        "eklenme": "2026-12-27 15:11:37"
+    },
+    {
+        "id": 2,
+        "marka": "Renault",
+        "model": "Clio",
+        "yil": 2026,
+        "km": 6001,
+        "yakit": "Benzin",
+        "fiyat": 1699999,
+        "resim": "",
+        "eklenme": "2026-12-27 15:11:59"
+    }
+]

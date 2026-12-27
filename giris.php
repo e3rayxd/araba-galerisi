@@ -1,18 +1,32 @@
 <?php
-require 'baglanti.php';
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+require_once 'fonksiyonlar.php';
+
 $baslik = 'Giriş';
 $mesaj = '';
+$uyeler_dosya = 'uyeler.json';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $kadi  = trim($_POST['kadi'] ?? '');
     $sifre = $_POST['sifre'] ?? '';
 
-    $sorgu = $db->prepare('SELECT * FROM kullanicilar WHERE kadi = ?');
-    $sorgu->execute([$kadi]);
-    $k = $sorgu->fetch();
+    $uyeler = file_exists($uyeler_dosya) ? json_decode(file_get_contents($uyeler_dosya), true) : [];
+    if (!is_array($uyeler)) {
+        $uyeler = [];
+    }
 
-    // Şifreyi SQL'de değil, password_verify ile karşılaştırırız
-    if ($k && password_verify($sifre, $k['sifre'])) {
+    $k = null;
+    foreach ($uyeler as $u) {
+        if (($u['kadi'] ?? '') === $kadi) {
+            $k = $u;
+            break;
+        }
+    }
+
+    // Şifreyi uyeler.json'daki özetle (hash) password_verify kullanarak karşılaştır
+    if (is_array($k) && password_verify($sifre, $k['sifre'])) {
         session_regenerate_id(true);
         $_SESSION['kullanici_id'] = $k['id'];
         $_SESSION['kadi'] = $k['kadi'];

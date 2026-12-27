@@ -1,34 +1,13 @@
 <?php
-require 'baglanti.php';
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+require_once 'fonksiyonlar.php';
+
 $baslik = 'Kayıt ol';
 $mesaj = '';
 $karsilama = '';
-
-function kadi_temizle($ham) {
-    $temiz = mb_strtolower(trim($ham), 'UTF-8');
-    $temiz = preg_replace('/[^a-z0-9_]/', '', $temiz);
-    return $temiz;
-}
-
-function eposta_maskele($eposta) {
-    $parcalar = explode('@', $eposta);
-    if (count($parcalar) !== 2) return $eposta;
-    $ad = $parcalar[0];
-    $alan = $parcalar[1];
-    $ilk_iki = mb_substr($ad, 0, 2, 'UTF-8');
-    return $ilk_iki . str_repeat('*', max(3, mb_strlen($ad, 'UTF-8') - 2)) . '@' . $alan;
-}
-
-function sifre_puani($s) {
-    $puan = 0;
-    if (mb_strlen($s, 'UTF-8') >= 8) $puan++;          // Uzunluk >= 8
-    if (preg_match('/[A-ZÇĞİÖŞÜ]/u', $s)) $puan++;    // Büyük harf
-    if (preg_match('/[a-zçğıöşü]/u', $s)) $puan++;    // Küçük harf
-    if (preg_match('/[0-9]/', $s)) $puan++;           // Rakam
-    if (preg_match('/[^A-Za-z0-9ÇĞİÖŞÜçğıöşü]/u', $s)) $puan++; // Özel karakter
-    return $puan;
-}
-
+$uyeler_dosya = 'uyeler.json';
 function sifre_durumu($puan) {
     if ($puan <= 2) return ['Zayıf', 'danger'];
     if ($puan <= 4) return ['Orta', 'warning'];
@@ -57,13 +36,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($puan < 5) {
         $mesaj = "Şifreniz yeterince güçlü değil (Puan: $puan/5 - $durum_metin). En az 8 karakter, büyük harf, küçük harf, rakam ve özel karakter kullanın.";
     } else {
-        $var = $db->prepare('SELECT id FROM kullanicilar WHERE kadi = ?');
-        $var->execute([$kadi]);
-        if ($var->fetch()) {
+        // Mevcut üyeleri uyeler.json dosyasından oku
+        $uyeler = file_exists($uyeler_dosya) ? json_decode(file_get_contents($uyeler_dosya), true) : [];
+        if (!is_array($uyeler)) {
+            $uyeler = [];
+        }
+
+        // Aynı kullanıcı adı var mı kontrol et
+        $var_mi = false;
+        foreach ($uyeler as $u) {
+            if (($u['kadi'] ?? '') === $kadi) {
+                $var_mi = true;
+                break;
+            }
+        }
+
+        if ($var_mi) {
             $mesaj = 'Bu kullanıcı adı alınmış.';
         } else {
-            $ekle = $db->prepare('INSERT INTO kullanicilar (kadi, eposta, sifre) VALUES (?, ?, ?)');
-            $ekle->execute([$kadi, $eposta, password_hash($sifre, PASSWORD_DEFAULT)]);
+            $yeni_id = empty($uyeler) ? 1 : max(array_column($uyeler, 'id')) + 1;
+
+            $uyeler[] = [
+                'id'     => $yeni_id,
+                'kadi'   => $kadi,
+                'eposta' => $eposta,
+                'sifre'  => password_hash($sifre, PASSWORD_DEFAULT)
+            ];
+
+            file_put_contents($uyeler_dosya, json_encode($uyeler, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+
             $maskeli = eposta_maskele($eposta);
             $karsilama = "Hoş geldiniz, <strong>" . e($kadi) . "</strong>! Hesabınız <strong>" . e($maskeli) . "</strong> adresiyle başarıyla oluşturuldu.";
         }
