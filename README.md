@@ -37,3 +37,14 @@
 - Satışlar `satislar.txt` dosyasına `tarih;marka;model;fiyat` formatında kaydedilir ve toplam tutar vitrinin altında gösterilir.
 
 ![arabalar.json ekran görüntüsü](json_ekran.png)
+
+## Hafta 14 - Dönem Projesi Kontrol Listesi
+- [x] Vitrin (`index.php`) arabaları `arabalar.json` dosyasından okuyor.
+- [x] `araba_ekle.php` yeni arabaları `arabalar.json` dosyasına kalıcı olarak yazıyor.
+- [x] Ayrıntı sayfası (`arac.php`) verileri doğrudan `arabalar.json` dosyasından çekiyor.
+- [x] Üyeler `uyeler.json` dosyasında `password_hash` özetiyle saklanıyor, `giris.php` `password_verify` ile doğruluyor.
+- [x] Satış işlemleri `satislar.txt` dosyasına `tarih;marka;model;fiyat` formatında kaydediliyor ve satılan araba vitrinden kaldırılıyor.
+- [x] Vitrinin altında toplam satış tutarı ve adedi gösteriliyor.
+- [x] Arama ve sıralama (`kabarcik_sirala` ve `usort`) çalışıyor.
+- [x] Yönetim paneli (`yonetim.php`) oturum korumalı ve `arabalar.json` ile senkron çalışıyor.
+- [x] Depoda düz metin (gerçek) şifre ve eski MySQL bağımlılıkları bulunmuyor.
